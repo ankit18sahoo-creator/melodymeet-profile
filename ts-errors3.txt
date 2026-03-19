@@ -1,0 +1,2 @@
+node_modules/expo/tsconfig.base.json(10,15): error TS6046: Argument for '--module' option must be: 'none', 'commonjs', 'amd', 'system', 'umd', 'es6', 'es2015', 'es2020', 'es2022', 'esnext', 'node16', 'nodenext'.
+components/parallax-scroll-view.tsx(7,3): error TS2724: '"react-native-reanimated"' has no exported member named 'useScrollOffset'. Did you mean 'useScrollViewOffset'?
