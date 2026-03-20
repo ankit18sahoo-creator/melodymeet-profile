@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Animated,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -83,7 +84,7 @@ export default function Profile() {
 
         {/* ACCOUNT */}
         <Section title="ACCOUNT SECURITY" />
-        <Item title="Privacy & Security" icon="lock-closed-outline" />
+        <Item title="Privacy & Security" icon="lock-closed-outline" onPress={() => (router.push as any)('/privacy')} />
         <ToggleItem title="Biometric & Auth" value={bio} setValue={setBio} />
 
         {/* PREF */}
@@ -136,7 +137,9 @@ const Item = ({ title, icon, onPress }: any) => {
   return (
     <Pressable
       onPress={() => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        if (Platform.OS !== 'web') {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        }
         onPress && onPress();
       }}
       android_ripple={{ color: mode === 'dark' ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)" }}
